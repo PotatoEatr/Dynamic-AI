@@ -1,6 +1,6 @@
 #AI Agent System - Saiji Beyer
-#v2.9 - Made faster
-#Home version
+#v1.0
+#Thinkpad Version
 
 #Imports
 import json
@@ -8,8 +8,8 @@ import jsonschema
 import ollama 
 
 #Vars
-Model = "gemma4:12b"
-ManagerModel = "qwen3.5:9b"
+Model = "qwen3.5:4b"
+ManagerModel = "qwen3.5:0.8b"
 Prompt = ""
 Output = ""
 BotCountMem = []
