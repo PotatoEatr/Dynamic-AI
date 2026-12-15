@@ -169,4 +169,4 @@ while True:
         json.dump(SharedMem, f, indent=4)  
 
     #Output
-    print(Output)
+    print(f"Output: {Output}")
