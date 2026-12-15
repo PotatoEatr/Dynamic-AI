@@ -21,7 +21,6 @@ Model = Config['Model']
 ManagerModel = Config["ManagerModel"]
 MaxAgents = Config["MaxAgents"]
 ContextLength = Config["ContextLength"]
-ThinkTime = Config["MaxThinkTime"]
 ManagerThinking = Config["ManagerThinking"]
 Prompt = ""
 Output = ""
@@ -94,7 +93,7 @@ while True:
             messages = BotCountMem[:-1] + [SharedContext],
             format = BotCountFormat,
             think = ManagerThinking,
-            options = {"max_think_time": ThinkTime}
+            options = {"num_ctx": ContextLength}
         )
         try:
             BotCountTest = json.loads(BotCountResponse.message.content)
@@ -128,7 +127,7 @@ while True:
             messages = PromptGeneratorMem[:-1] + [SharedContext],
             format = SubPromptFormat,
             think = ManagerThinking,
-            options = {"max_think_time": ThinkTime}
+            options = {"num_ctx": ContextLength}
         )
         try:
             SubPromptTest = json.loads(SubPromptResponse.message.content)
@@ -145,7 +144,6 @@ while True:
             prompt = SubPrompt[f"Bot{i}"]["SubPrompt"],
     system = f"You are an AI Agent with the following Expertise: {SubPrompt[f'Bot{i}']['Expertise']}. You will respond to the given prompt based on your expertise in as few sentences as possible.",
             think = False,
-            options = {"max_think_time": ThinkTime}
         ).response
 
     #Output Results
@@ -162,7 +160,7 @@ while True:
             }
         ],
         think = False,
-        options = {"num_ctx": ContextLength, "max_think_time": ThinkTime}
+        options = {"num_ctx": ContextLength}
     ).message.content
     ManagerMem.append({"role": "assistant", "content": Output})
     SharedMem.append({"role": "assistant", "content": Output})
