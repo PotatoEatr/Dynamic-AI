@@ -3,5 +3,6 @@
     "Model": "qwen3.5:4b", 
     "MaxAgents": 5,
     "ContextLength": 2048,
-    "MaxThinkTime": 20
+    "MaxThinkTime": 20,
+    "ManagerThinking" : false
 }

@@ -18,6 +18,7 @@ ManagerModel = Config["ManagerModel"]
 MaxAgents = Config["MaxAgents"]
 ContextLength = Config["ContextLength"]
 ThinkTime = Config["MaxThinkTime"]
+ManagerThinking = Config["ManagerThinking"]
 Prompt = ""
 Output = ""
 BotCountMem = []
@@ -83,7 +84,7 @@ while True:
             model = ManagerModel,
             messages = BotCountMem[:-1] + [SharedContext],
             format = BotCountFormat,
-            think = True,
+            think = ManagerThinking,
             options = {"max_think_time": ThinkTime}
         )
         try:
@@ -117,7 +118,7 @@ while True:
             model = ManagerModel,
             messages = PromptGeneratorMem[:-1] + [SharedContext],
             format = SubPromptFormat,
-            think = True,
+            think = ManagerThinking,
             options = {"max_think_time": ThinkTime}
         )
         try:
