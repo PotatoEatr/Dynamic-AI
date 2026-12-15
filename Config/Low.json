@@ -2,8 +2,8 @@
     {
         "ManagerModel": "qwen3.5:0.8b", 
         "Model": "qwen3.5:4b", 
-        "MaxAgents": 1,
-        "MaxTokens": 1000,
-        "MaxResponseTime": 30
+        "MaxAgents": 5,
+        "ContextLength": 2048,
+        "MaxThinkTime": 20
     }
 ]

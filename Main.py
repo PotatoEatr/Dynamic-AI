@@ -7,9 +7,17 @@ import json
 import jsonschema
 import ollama 
 
+#Performance Settings
+Tier = input("Enter performance tier (High/Med/Low): ")
+with open(f"Config/{Tier}.json") as f:
+    Config = json.load(f)
+
 #Vars
-Model = "qwen3.5:4b"
-ManagerModel = "qwen3.5:0.8b"
+Model = Config["Model"]
+ManagerModel = Config["ManagerModel"]
+MaxAgents = Config["MaxAgents"]
+ContextLength = Config["ContextLength"]
+ThinkTime = Config["MaxThinkTime"]
 Prompt = ""
 Output = ""
 BotCountMem = []
@@ -17,7 +25,7 @@ BotCountFormat = {
     "type": "object",
     "properties": {
         "BotCount": 
-        {"type": "integer", "minimum": 1, "maximum": 20}   
+        {"type": "integer", "minimum": 1, "maximum": MaxAgents}   
     },
     "required": ["BotCount"],
     "additionalProperties": False
@@ -61,7 +69,7 @@ while True:
     SharedContext = {
         "role": "user",
         "content": (
-            f"Shared Memory: {json.dumps(SharedMem[20:-1], indent=4)}\n"
+            f"Shared Memory: {json.dumps(SharedMem[-21:-1], indent=4)}\n"
             f"Current Prompt: {Prompt}\n"
         )
     }
@@ -75,7 +83,8 @@ while True:
             model = ManagerModel,
             messages = BotCountMem[:-1] + [SharedContext],
             format = BotCountFormat,
-            think = True
+            think = True,
+            options = {"max_think_time": ThinkTime}
         )
         try:
             BotCountTest = json.loads(BotCountResponse.message.content)
@@ -108,7 +117,8 @@ while True:
             model = ManagerModel,
             messages = PromptGeneratorMem[:-1] + [SharedContext],
             format = SubPromptFormat,
-            think = True
+            think = True,
+            options = {"max_think_time": ThinkTime}
         )
         try:
             SubPromptTest = json.loads(SubPromptResponse.message.content)
@@ -124,7 +134,8 @@ while True:
             model = Model,
             prompt = SubPrompt[f"Bot{i}"]["SubPrompt"],
     system = f"You are an AI Agent with the following Expertise: {SubPrompt[f'Bot{i}']['Expertise']}. You will respond to the given prompt based on your expertise in as few sentences as possible.",
-            think = False
+            think = False,
+            options = {"max_think_time": ThinkTime}
         ).response
 
     #Output Results
@@ -141,7 +152,7 @@ while True:
             }
         ],
         think = False,
-        options = {"num_ctx": 64000}
+        options = {"num_ctx": ContextLength, "max_think_time": ThinkTime}
     ).message.content
     ManagerMem.append({"role": "assistant", "content": Output})
     SharedMem.append({"role": "assistant", "content": Output})
