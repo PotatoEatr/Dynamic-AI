@@ -51,9 +51,9 @@ Validator = jsonschema.Draft7Validator({})
 
 #Initialize Memory
 os.makedirs("Memory", exist_ok=True)
-for File in os.listdir("Templates"):
+for File in os.listdir("MemoryTemplates"):
     if not os.path.exists(f"Memory/{File}"):
-        shutil.copy(f"Templates/{File}", f"Memory/{File}")
+        shutil.copy(f"MemoryTemplates/{File}", f"Memory/{File}")
 
 #Run System
 while True:
