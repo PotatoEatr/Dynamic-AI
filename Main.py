@@ -1,6 +1,5 @@
 #AI Agent System - Saiji Beyer
-#v1.0
-#Thinkpad Version
+#Super Cool thing
 
 #Imports
 import json
@@ -8,12 +7,13 @@ import jsonschema
 import ollama 
 
 #Performance Settings
+Config = {}
 Tier = input("Enter performance tier (High/Med/Low): ").lower()
 with open(f"Config/{Tier}.json") as f:
     Config = json.load(f)
 
 #Vars
-Model = Config["Model"]
+Model = Config['Model']
 ManagerModel = Config["ManagerModel"]
 MaxAgents = Config["MaxAgents"]
 ContextLength = Config["ContextLength"]
@@ -60,7 +60,7 @@ while True:
         SharedMem = json.load(f)
 
     #Input prompt
-    Prompt = input()
+    Prompt = input("Prompt: ")
     if Prompt.lower() == "exit" or Prompt.lower() == "break" or Prompt.lower() == "quit" or Prompt.lower() == "stop" or Prompt.lower() == "end":
         break
     SharedMem.append({"role": "user", "content": Prompt})

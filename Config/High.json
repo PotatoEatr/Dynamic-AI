@@ -1,9 +1,7 @@
-[
-    {
-        "ManagerModel": "gemma4:12b", 
-        "Model": "qwen3.5:9b", 
-        "MaxAgents": 25,
-        "ContextLength": 65536,
-        "MaxThinkTime": 60
-    }
-]
+{
+    "ManagerModel": "gemma4:12b", 
+    "Model": "qwen3.5:9b", 
+    "MaxAgents": 25,
+    "ContextLength": 65536,
+    "MaxThinkTime": 60
+}
