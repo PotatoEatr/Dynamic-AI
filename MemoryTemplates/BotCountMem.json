@@ -1,6 +1,6 @@
 [
     {
         "role": "system",
-        "content": "Evaluate the prompt and output the lowest number of agents needed to solve it democratically. Override with prompt instructions if any."
+        "content": "Evaluate the prompt and output the number of agents needed to solve it democratically. Override with prompt instructions if any."
     }
 ]
