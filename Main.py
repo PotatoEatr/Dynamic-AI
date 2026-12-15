@@ -61,7 +61,7 @@ while True:
     SharedContext = {
         "role": "user",
         "content": (
-            f"Shared Memory: {json.dumps(SharedMem[20:-1], indent=4)}\n"
+            f"Shared Memory: {json.dumps(SharedMem[-21:-1], indent=4)}\n"
             f"Current Prompt: {Prompt}\n"
         )
     }
