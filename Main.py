@@ -9,6 +9,8 @@ import ollama
 #Performance Settings
 Config = {}
 Tier = input("Enter performance tier (High/Med/Low): ").lower()
+if Tier not in ["high", "med", "low"]:
+    exit("Invalid performance tier. Please enter High, Med, or Low.")
 with open(f"Config/{Tier}.json") as f:
     Config = json.load(f)
 
