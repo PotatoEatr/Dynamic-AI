@@ -5,6 +5,8 @@
 import json
 import jsonschema
 import ollama 
+import os
+import shutil
 
 #Performance Settings
 Config = {}
@@ -48,6 +50,11 @@ BotCountResponse = ""
 BotCountTest = {}
 Validator = jsonschema.Draft7Validator({})
 
+#Initialize Memory
+os.makedirs("Memory", exist_ok=True)
+for File in os.listdir("Templates"):
+    if not os.path.exists(f"Memory/{File}"):
+        shutil.copy(f"Templates/{File}", f"Memory/{File}")
 
 #Run System
 while True:
