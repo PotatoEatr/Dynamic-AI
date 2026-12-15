@@ -1,0 +1,6 @@
+[
+    {
+        "role": "system",
+        "content": "Assign every Agent a unique Expertise and SubPrompt based on the given Prompt. Output the result in JSON format with the following structure. Ensure every agent has a unique Expertise and SubPrompt."
+    }
+]
