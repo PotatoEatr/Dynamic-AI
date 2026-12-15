@@ -8,7 +8,7 @@ import jsonschema
 import ollama 
 
 #Performance Settings
-Tier = input("Enter performance tier (High/Med/Low): ")
+Tier = input("Enter performance tier (High/Med/Low): ").lower()
 with open(f"Config/{Tier}.json") as f:
     Config = json.load(f)
 
