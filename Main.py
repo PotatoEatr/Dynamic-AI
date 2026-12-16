@@ -1,15 +1,27 @@
 #AI Agent System - Saiji Beyer
-#v2.9 - Made faster
-#Home version
+#Super Cool thing
 
 #Imports
 import json
 import jsonschema
 import ollama 
+import os
+import shutil
+
+#Performance Settings
+Config = {}
+Tier = input("Enter performance tier (High/Med/Low): ").lower()
+if Tier not in ["high", "med", "low"]:
+    exit("Invalid performance tier. Please enter High, Med, or Low.")
+with open(f"Config/{Tier}.json") as f:
+    Config = json.load(f)
 
 #Vars
-Model = "gemma4:12b"
-ManagerModel = "qwen3.5:9b"
+Model = Config['Model']
+ManagerModel = Config["ManagerModel"]
+MaxAgents = Config["MaxAgents"]
+ContextLength = Config["ContextLength"]
+ManagerThinking = Config["ManagerThinking"]
 Prompt = ""
 Output = ""
 BotCountMem = []
@@ -17,7 +29,7 @@ BotCountFormat = {
     "type": "object",
     "properties": {
         "BotCount": 
-        {"type": "integer", "minimum": 1, "maximum": 20}   
+        {"type": "integer", "minimum": 1, "maximum": MaxAgents}   
     },
     "required": ["BotCount"],
     "additionalProperties": False
@@ -37,6 +49,11 @@ BotCountResponse = ""
 BotCountTest = {}
 Validator = jsonschema.Draft7Validator({})
 
+#Initialize Memory
+os.makedirs("Memory", exist_ok=True)
+for File in os.listdir("MemoryTemplates"):
+    if not os.path.exists(f"Memory/{File}"):
+        shutil.copy(f"MemoryTemplates/{File}", f"Memory/{File}")
 
 #Run System
 while True:
@@ -52,7 +69,7 @@ while True:
         SharedMem = json.load(f)
 
     #Input prompt
-    Prompt = input()
+    Prompt = input("Prompt: ")
     if Prompt.lower() == "exit" or Prompt.lower() == "break" or Prompt.lower() == "quit" or Prompt.lower() == "stop" or Prompt.lower() == "end":
         break
     SharedMem.append({"role": "user", "content": Prompt})
@@ -75,7 +92,8 @@ while True:
             model = ManagerModel,
             messages = BotCountMem[:-1] + [SharedContext],
             format = BotCountFormat,
-            think = True
+            think = ManagerThinking,
+            options = {"num_ctx": ContextLength}
         )
         try:
             BotCountTest = json.loads(BotCountResponse.message.content)
@@ -108,7 +126,8 @@ while True:
             model = ManagerModel,
             messages = PromptGeneratorMem[:-1] + [SharedContext],
             format = SubPromptFormat,
-            think = True
+            think = ManagerThinking,
+            options = {"num_ctx": ContextLength}
         )
         try:
             SubPromptTest = json.loads(SubPromptResponse.message.content)
@@ -124,7 +143,7 @@ while True:
             model = Model,
             prompt = SubPrompt[f"Bot{i}"]["SubPrompt"],
     system = f"You are an AI Agent with the following Expertise: {SubPrompt[f'Bot{i}']['Expertise']}. You will respond to the given prompt based on your expertise in as few sentences as possible.",
-            think = False
+            think = False,
         ).response
 
     #Output Results
@@ -141,7 +160,7 @@ while True:
             }
         ],
         think = False,
-        options = {"num_ctx": 64000}
+        options = {"num_ctx": ContextLength}
     ).message.content
     ManagerMem.append({"role": "assistant", "content": Output})
     SharedMem.append({"role": "assistant", "content": Output})
@@ -157,4 +176,4 @@ while True:
         json.dump(SharedMem, f, indent=4)  
 
     #Output
-    print(Output)
+    print(f"Output: {Output}")

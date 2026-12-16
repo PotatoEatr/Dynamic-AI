@@ -1,0 +1,7 @@
+{
+    "ManagerModel": "qwen3.5:0.8b", 
+    "Model": "qwen3.5:4b", 
+    "MaxAgents": 5,
+    "ContextLength": 2048,
+    "ManagerThinking" : false
+}
