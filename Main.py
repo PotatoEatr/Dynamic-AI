@@ -56,6 +56,7 @@ for File in os.listdir("MemoryTemplates"):
         shutil.copy(f"MemoryTemplates/{File}", f"Memory/{File}")
 
 #Run System
+ollama.pull(Model, ManagerModel)
 while True:
 
     #Read Memory
